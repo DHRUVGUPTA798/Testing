@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. In Tailwind v4 we declare them in CSS with @theme.
+  Each --color-* becomes utility classes, e.g. --color-brand-700 -> bg-brand-700, text-brand-700.
+*/
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+
+  /* Brand: deep pine green (trust, calm, "home") */
+  --color-brand-50: #eef6f4;
+  --color-brand-100: #d5e9e4;
+  --color-brand-200: #acd3ca;
+  --color-brand-500: #2a7d70;
+  --color-brand-600: #1c6358;
+  --color-brand-700: #0f4c45;
+  --color-brand-800: #0c3c37;
+  --color-brand-900: #082a27;
+
+  /* Accent: warm terracotta (used sparingly for key actions/highlights) */
+  --color-accent-50: #fdf1ec;
+  --color-accent-500: #e07a4f;
+  --color-accent-600: #c9623a;
+  --color-accent-700: #a64e2d;
+
+  /* Neutrals: warm paper background and soft ink text */
+  --color-paper: #fdf8f1;
+  --color-sand: #f4ede2;
+  --color-line: #e6ddce;
+  --color-ink: #1d2a28;
+  --color-muted: #5c6b68;
+
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(29 42 40 / 0.05), 0 8px 24px -8px rgb(29 42 40 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(29 42 40 / 0.06), 0 16px 32px -12px rgb(29 42 40 / 0.22);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* One consistent, clearly visible keyboard focus ring for the whole app */
+  :focus-visible {
+    outline: 3px solid var(--color-accent-500);
+    outline-offset: 2px;
+    border-radius: 0.375rem;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
